@@ -15,10 +15,6 @@ jobs:
         image:
           - flavor: debian
             distro: bookworm
-          - flavor: debian
-            distro: bullseye
-          - flavor: debian
-            distro: buster
 
           - flavor: ubuntu
             distro: noble
@@ -68,8 +64,9 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ${{ matrix.image.flavor }}/base.dockerfile
+          file: ${{ matrix.image.flavor == 'ruby' && 'ruby/base.dockerfile' || 'base.dockerfile' }}
           build-args: |
+            FLAVOR=${{ matrix.image.flavor }}
             DISTRO=${{ matrix.image.distro }}
           push: true
           platforms: linux/amd64,linux/arm64

@@ -3,8 +3,9 @@ services:
   noble:
     build:
       context: .
-      dockerfile: ubuntu/base.dockerfile
+      dockerfile: base.dockerfile
       args:
+        - FLAVOR=ubuntu
         - DISTRO=noble
       tags:
         - devcontainer:noble
@@ -12,8 +13,9 @@ services:
   jammy:
     build:
       context: .
-      dockerfile: ubuntu/base.dockerfile
+      dockerfile: base.dockerfile
       args:
+        - FLAVOR=ubuntu
         - DISTRO=jammy
       tags:
         - devcontainer:jammy
@@ -21,8 +23,9 @@ services:
   focal:
     build:
       context: .
-      dockerfile: ubuntu/base.dockerfile
+      dockerfile: base.dockerfile
       args:
+        - FLAVOR=ubuntu
         - DISTRO=focal
       tags:
         - devcontainer:focal
@@ -32,8 +35,9 @@ services:
   bookworm:
     build:
       context: .
-      dockerfile: debian/base.dockerfile
+      dockerfile: base.dockerfile
       args:
+        - FLAVOR=debian
         - DISTRO=bookworm
       tags:
         - devcontainer:bookworm
@@ -43,8 +47,9 @@ services:
   humble:
     build:
       context: .
-      dockerfile: ros/base.dockerfile
+      dockerfile: base.dockerfile
       args:
+        - FLAVOR=ros
         - DISTRO=humble
       tags:
         - devcontainer:humble
@@ -54,8 +59,9 @@ services:
   noetic:
     build:
       context: .
-      dockerfile: ros/base.dockerfile
+      dockerfile: base.dockerfile
       args:
+        - FLAVOR=ros
         - DISTRO=noetic
       tags:
         - devcontainer:noetic
@@ -64,8 +70,9 @@ services:
   jazzy:
     build:
       context: .
-      dockerfile: ros/base.dockerfile
+      dockerfile: base.dockerfile
       args:
+        - FLAVOR=ros
         - DISTRO=jazzy
       tags:
         - devcontainer:jazzy
