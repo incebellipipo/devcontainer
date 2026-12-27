@@ -9,7 +9,7 @@ ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
 # Install python, system tools, and some python dependencies.
 # ROS base images set ROS_DISTRO; it is unset elsewhere, which skips the ROS packages.
 RUN export DEBIAN_FRONTEND=noninteractive && \
-    apt update && apt upgrade -yq && \
+    apt update && apt upgrade -yq ${ROS_DISTRO:+-o Dpkg::Options::=--force-overwrite} && \
     apt install -yq \
         python3 \
         python3-pip \
