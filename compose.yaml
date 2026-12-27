@@ -78,3 +78,14 @@ services:
         - devcontainer:jazzy
     image: incebellipipo/devcontainer:jazzy
 
+  # Rust
+  rust:
+    build:
+      context: .
+      dockerfile: base.dockerfile
+      args:
+        - FLAVOR=rust
+        - DISTRO=trixie
+      tags:
+        - devcontainer:rust
+    image: incebellipipo/devcontainer:rust

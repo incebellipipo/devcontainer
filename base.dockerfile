@@ -1,4 +1,4 @@
-# Shared by the Debian, Ubuntu and ROS images. FLAVOR is the base image name and
+# Shared by the Debian, Ubuntu, ROS and Rust images. FLAVOR is the base image name and
 # DISTRO is its tag, e.g. FLAVOR=ros DISTRO=jazzy.
 ARG FLAVOR="ubuntu"
 ARG DISTRO="latest"
@@ -35,3 +35,6 @@ ENV PATH="${PATH}:/home/developer/.local/bin"
 
 # Use the user 'developer' for the dev container
 USER developer
+
+# Rust only: add the formatter, the linter, and the sources rust-analyzer needs
+RUN if command -v rustup >/dev/null; then rustup component add rustfmt clippy rust-src; fi
