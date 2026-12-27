@@ -30,15 +30,6 @@ In your project, create `.devcontainer/devcontainer.json`:
 
 ## Change the image
 
-Replace `noble` with one of these tags:
+Replace `noble` with another tag, for example `rust`.
 
-| System | Tags |
-|---|---|
-| Ubuntu | `noble`, `jammy`, `focal`, `bionic`, `xenial` |
-| Debian | `bookworm` |
-| ROS 2 | `jazzy`, `humble`, `rolling` |
-| ROS 1 | `noetic` |
-
-All images work on `amd64` and `arm64`. The user `developer` can use `sudo` without a password.
-
-VS Code may not connect to old systems, such as `xenial` and `bionic`.
+See [all tags on Docker Hub](https://hub.docker.com/r/incebellipipo/devcontainer/tags).
