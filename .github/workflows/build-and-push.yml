@@ -32,9 +32,9 @@ jobs:
           - flavor: ros
             distro: noetic
           - flavor: ros
-            distro: rolling
-          - flavor: ros
             distro: jazzy
+          - flavor: ros
+            distro: lyrical
 
           - flavor: rust
             distro: trixie
